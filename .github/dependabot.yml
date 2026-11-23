@@ -1,0 +1,30 @@
+# Version-update PRs are off (open-pull-requests-limit: 0), as before this file existed: only
+# Dependabot security updates open PRs. Patch/minor updates are grouped into one PR per ecosystem
+# and directory; majors stay separate PRs. Raise the limit on an entry to turn version updates on.
+version: 2
+updates:
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+      security:
+        applies-to: security-updates
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    groups:
+      actions:
+        applies-to: version-updates
+        patterns: ["*"]
+      security:
+        applies-to: security-updates
+        update-types: [minor, patch]
